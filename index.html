@@ -215,6 +215,7 @@ dialog{border:0;border-radius:20px;padding:24px 20px;width:min(440px,calc(100% -
 dialog::backdrop{background:#0b0d0e99}
 dialog .ok{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-bottom:14px}
 dialog h2{font-size:28px;margin-bottom:6px}
+#doneName{margin:0 0 6px}
 #doneInfo{margin:0 0 18px;color:var(--mute);overflow-wrap:anywhere}
 dialog .btns{display:grid;gap:10px}
 #doneMsg{font-size:14px;margin:12px 0 0;min-height:20px}
@@ -228,6 +229,8 @@ dialog .btns{display:grid;gap:10px}
 <dialog id="done" aria-labelledby="dh">
   <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2 id="dh">PDF pronto</h2>
+  <label class="lab" for="dfn">Nome do arquivo</label>
+  <div class="name" id="doneName"><input id="dfn" type="text" autocomplete="off" enterkeyhint="done" maxlength="80" aria-describedby="doneInfo"><span>.pdf</span></div>
   <p id="doneInfo"></p>
   <div class="btns">
     <button id="wa" class="btn wa" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12.2l6.8-3-2.6 6.6-1.2-2.4z"/></svg>Enviar pelo WhatsApp</button>
@@ -283,7 +286,7 @@ const IC = {
   del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
 };
 const items = [];
-let uid = 0, busy = false, lastBlob = null, lastName = '', toastT = 0, held = null;
+let uid = 0, busy = false, lastBlob = null, lastName = '', lastPages = null, toastT = 0, held = null;
 const inClaude = !!(window.claude && typeof window.claude.use === 'function');
 const dlP = inClaude ? window.claude.use('downloads').catch(() => null) : null;
 const val = k => (document.querySelector('input[name=' + k + ']:checked') || {}).value;
@@ -309,10 +312,11 @@ function syncOpts() {
   document.querySelectorAll('input[name=orient]').forEach(r => r.disabled = img);
   $('#qHint').textContent = QHINT[val('quality')] || '';
 }
-function fileName() {
-  const b = $('#fn').value.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|#&'%]+/g, '').replace(/\s+/g, ' ').slice(0, 80).trim();
+function cleanName(v) {
+  const b = String(v || '').trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|#&'%]+/g, '').replace(/\s+/g, ' ').slice(0, 80).trim();
   return (b || 'documento') + '.pdf';
 }
+function fileName() { return cleanName($('#fn').value); }
 
 // ---------- Mensagens ----------
 function toast(msg, label, fn) {
@@ -463,6 +467,7 @@ async function generate() {
     prog(items.length, items.length);
     await new Promise(r => setTimeout(r, 30));
     lastName = fileName();
+    lastPages = pages;
     lastBlob = buildPdf(pages, lastName.replace(/\.pdf$/, ''));
     showDone(pages.length);
   } catch (e) {
@@ -476,8 +481,19 @@ function fmtSize(b) {
   const f = (v, d) => v.toLocaleString('pt-BR', { maximumFractionDigits: d });
   return b < 1048576 ? f(Math.max(1, Math.round(b / 1024)), 0) + ' KB' : f(b / 1048576, 1) + ' MB';
 }
+// Renomear na tela "PDF pronto": vale para Baixar e para Enviar pelo WhatsApp.
+function applyDoneName() {
+  const nm = cleanName($('#dfn').value);
+  if (nm !== lastName && lastPages) {
+    lastName = nm;
+    lastBlob = buildPdf(lastPages, nm.replace(/\.pdf$/, ''));
+    $('#fn').value = nm.replace(/\.pdf$/, ''); saveSet();
+  }
+  return nm;
+}
 function showDone(n) {
-  $('#doneInfo').textContent = lastName + ' · ' + (n === 1 ? '1 página' : n + ' páginas') + ' · ' + fmtSize(lastBlob.size);
+  $('#dfn').value = lastName.replace(/\.pdf$/, '');
+  $('#doneInfo').textContent = (n === 1 ? '1 página' : n + ' páginas') + ' · ' + fmtSize(lastBlob.size);
   $('#doneMsg').textContent = '';
   const d = $('#done');
   if (d.showModal) d.showModal(); else d.setAttribute('open', '');
@@ -505,6 +521,7 @@ function browserDownload() {
 }
 async function savePdf() {
   if (!lastBlob) return;
+  applyDoneName();
   const msg = $('#doneMsg');
   if (inClaude) { if (await claudeSave(msg)) msg.textContent = 'PDF salvo.'; return; }
   browserDownload();
@@ -513,6 +530,7 @@ async function savePdf() {
 // WhatsApp: o celular só deixa anexar arquivo pela lista de compartilhamento do sistema.
 async function sendWa() {
   if (!lastBlob) return;
+  applyDoneName();
   const msg = $('#doneMsg');
   msg.textContent = '';
   if (inClaude) {
@@ -537,6 +555,9 @@ $('#go').addEventListener('click', generate);
 $('#save').addEventListener('click', savePdf);
 $('#wa').addEventListener('click', sendWa);
 $('#close').addEventListener('click', () => $('#done').close());
+$('#dfn').addEventListener('change', applyDoneName);
+$('#dfn').addEventListener('focus', e => e.target.select());
+$('#dfn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
 for (const id of ['#inGal', '#inCam']) $(id).addEventListener('change', e => { const f = e.target.files; if (f && f.length) addFiles(f); e.target.value = ''; });
 $('#opts').addEventListener('change', () => { syncOpts(); saveSet(); });
 $('#fn').addEventListener('input', saveSet);
