@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foto em PDF</title>
+<meta name="claude:search" content="Foto em PDF é um app de página única que junta fotos e imagens em um arquivo PDF direto no navegador do celular, sem enviar nada para servidores. A pessoa escolhe imagens da galeria ou da câmera, reordena, gira, define tamanho de página, margem e qualidade e salva o PDF. Visual limpo em cinza-aço com vermelho. Também chamado de conversor de imagem para PDF, JPG para PDF ou scanner simples.">
+<meta name="theme-color" content="#d5dbe0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Foto em PDF">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#0b0d0e,#f2f4f5);--mute:light-dark(#47505a,#a7b1ba);--steel:light-dark(#d5dbe0,#262b30);--soft:light-dark(#eef1f3,#1e2226);--line:light-dark(#bcc5cc,#3a4249);--card:light-dark(#fff,#2f353b);--red:#d8221a;--red2:light-dark(#b81a13,#ff5146)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-appearance:none;appearance:none}
+button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font-weight:600;font-size:16px;background:var(--steel)}
+.btn svg{width:22px;height:22px;flex:none}
+.primary{background:var(--red);color:#fff}
+.primary:disabled{background:var(--line);color:var(--mute);cursor:default}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--steel);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:14px}
+.logo{width:40px;height:40px;flex:none;border-radius:10px;background:var(--red);display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+.top h1{font-size:22px}
+.top p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.top .grow{flex:1}
+#clear{min-height:44px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px;color:var(--red2)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/><path d="M8.5 17l2.6-3.2 1.8 2 1.6-1.8 1.9 3"/></svg></div>
+    <div class="grow">
+      <h1>Foto em PDF</h1>
+      <p>Tudo é feito no seu aparelho. Nenhuma imagem sai dele.</p>
+    </div>
+    <button id="clear" type="button" hidden>Limpar</button>
+  </div>
+</header>
+
+<main class="wrap" style="flex:1;padding-block:20px 8px">
+
+<style>
+#empty{background:var(--soft);border:2px dashed var(--line);border-radius:20px;padding:20px 16px 22px;text-align:center}
+#empty svg.art{width:100%;max-width:440px;height:auto;display:block;margin:0 auto 8px}
+#empty h2{font-size:clamp(26px,7vw,36px);margin-bottom:8px}
+#empty p{margin:0 auto 18px;max-width:34ch;color:var(--mute)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:440px;margin:0 auto}
+.pick label{min-height:56px;font-size:17px}
+.a-card{fill:var(--card);stroke:var(--line);stroke-width:2}
+.a-hill{fill:var(--steel)}
+.a-sun{fill:var(--red)}
+.a-ink{stroke:var(--ink);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.a-line{stroke:var(--line);stroke-width:6;stroke-linecap:round}
+</style>
+<section id="empty" aria-labelledby="eh">
+  <svg class="art" viewBox="0 0 360 190" aria-hidden="true">
+    <g transform="rotate(-9 95 100)"><rect class="a-card" x="38" y="48" width="118" height="92" rx="8"/><path class="a-hill" d="M48 130l30-36 20 22 16-14 32 28z"/><circle class="a-sun" cx="128" cy="70" r="9"/></g>
+    <g transform="rotate(7 120 118)"><rect class="a-card" x="70" y="72" width="118" height="92" rx="8"/><path class="a-hill" d="M80 154l28-30 18 18 18-16 34 28z"/><circle class="a-sun" cx="158" cy="94" r="9"/></g>
+    <path class="a-ink" d="M204 112h34M228 101l11 11-11 11"/>
+    <path class="a-card" d="M254 22h60l22 22v124h-82z"/><path class="a-card" d="M314 22v22h22"/>
+    <line class="a-line" x1="268" y1="62" x2="320" y2="62"/><line class="a-line" x1="268" y1="80" x2="310" y2="80"/><line class="a-line" x1="268" y1="98" x2="320" y2="98"/><line class="a-line" x1="268" y1="116" x2="300" y2="116"/>
+    <rect x="262" y="132" width="52" height="24" rx="5" fill="#d8221a"/><text x="288" y="149" text-anchor="middle" font-family="Inter Tight,Inter,system-ui,sans-serif" font-weight="700" font-size="15" fill="#fff">PDF</text>
+  </svg>
+  <h2 id="eh">Junte suas fotos em um PDF</h2>
+  <p>Escolha uma ou várias imagens, arrume a ordem e gere o arquivo em segundos.</p>
+  <div class="pick">
+    <label class="btn primary" for="inGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>Galeria</label>
+    <label class="btn" for="inCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Câmera</label>
+  </div>
+</section>
+<input id="inGal" class="sr" type="file" accept="image/*" multiple>
+<input id="inCam" class="sr" type="file" accept="image/*" capture="environment">
+
+<style>
+#work .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#work h2{font-size:28px;flex:1 1 auto}
+#work .bar .btn{min-height:44px;padding:0 14px;font-size:15px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:stretch;background:var(--soft);border-radius:14px;padding:8px}
+.th{width:84px;height:84px;flex:none;border-radius:10px;background:var(--steel);position:relative;overflow:hidden}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .2s}
+@media(max-width:420px){#work .bar .cam span{display:none}#work .bar .cam{width:44px;padding:0}#work h2{font-size:24px}}
+.info{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.info p{margin:2px 0 0;display:flex;gap:8px;align-items:baseline;line-height:1.25}
+.info b{font-family:"Inter Tight",Inter,sans-serif;font-size:17px;flex:none}
+.info span{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:6px}
+.acts button{width:44px;height:44px;border-radius:10px;background:var(--bg);display:grid;place-items:center}
+.acts button svg{width:22px;height:22px}
+.acts button:disabled{opacity:.35;cursor:default}
+.acts .del{margin-left:auto;color:var(--red2)}
+</style>
+<section id="work" hidden aria-labelledby="count">
+  <div class="bar">
+    <h2 id="count">0 páginas</h2>
+    <label class="btn" for="inGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar</label>
+    <label class="btn cam" for="inCam" aria-label="Tirar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Câmera</span></label>
+  </div>
+  <ol id="list"></ol>
+</section>
+
+<style>
+#opts{margin-top:24px;border-top:2px solid var(--steel);padding-top:18px}
+#opts h2{font-size:22px;margin-bottom:14px}
+.grid{display:grid;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+fieldset{border:0;margin:0;padding:0}
+legend,.lab{font-weight:600;font-size:15px;padding:0;margin-bottom:6px;display:block}
+.seg{display:flex;background:var(--steel);border-radius:12px;padding:4px;gap:4px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1 1 0;min-height:44px;display:grid;place-items:center;text-align:center;border-radius:9px;font-weight:600;font-size:14px;line-height:1.15;padding:4px;cursor:pointer;color:var(--mute)}
+.seg input:checked+label{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0003}
+.seg input:focus-visible+label{outline:3px solid var(--red2)}
+.seg input:disabled+label{opacity:.4;cursor:default}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.name{display:flex;align-items:center;background:var(--soft);border:2px solid var(--steel);border-radius:12px;padding-right:12px}
+.name input{flex:1;border:0;background:none;font-size:16px;padding:12px;min-height:48px;outline:none}
+.name:focus-within{border-color:var(--red2)}
+.name span{color:var(--mute);font-weight:600}
+</style>
+<section id="opts" aria-labelledby="oh">
+  <h2 id="oh">Configurações do PDF</h2>
+  <div class="grid">
+    <fieldset>
+      <legend>Tamanho da página</legend>
+      <div class="seg">
+        <input type="radio" name="size" id="sz-a4" value="a4" checked><label for="sz-a4">A4</label>
+        <input type="radio" name="size" id="sz-letter" value="letter"><label for="sz-letter">Carta</label>
+        <input type="radio" name="size" id="sz-img" value="img"><label for="sz-img">Igual à foto</label>
+      </div>
+    </fieldset>
+    <fieldset id="orFs">
+      <legend>Orientação</legend>
+      <div class="seg">
+        <input type="radio" name="orient" id="or-auto" value="auto" checked><label for="or-auto">Automática</label>
+        <input type="radio" name="orient" id="or-port" value="port"><label for="or-port">Retrato</label>
+        <input type="radio" name="orient" id="or-land" value="land"><label for="or-land">Paisagem</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Margem</legend>
+      <div class="seg">
+        <input type="radio" name="margin" id="mg-0" value="0"><label for="mg-0">Sem</label>
+        <input type="radio" name="margin" id="mg-s" value="s" checked><label for="mg-s">Pequena</label>
+        <input type="radio" name="margin" id="mg-n" value="n"><label for="mg-n">Normal</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Qualidade</legend>
+      <div class="seg">
+        <input type="radio" name="quality" id="q-hi" value="hi"><label for="q-hi">Alta</label>
+        <input type="radio" name="quality" id="q-mid" value="mid" checked><label for="q-mid">Equilibrada</label>
+        <input type="radio" name="quality" id="q-low" value="low"><label for="q-low">Leve</label>
+      </div>
+      <p class="hint" id="qHint">Boa nitidez e arquivo de tamanho médio.</p>
+    </fieldset>
+    <div style="grid-column:1/-1">
+      <label class="lab" for="fn">Nome do arquivo</label>
+      <div class="name"><input id="fn" type="text" value="documento" autocomplete="off" enterkeyhint="done" maxlength="80"><span>.pdf</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#install{margin-top:24px;background:var(--soft);border-radius:14px;padding:4px 16px}
+#install summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+#install ol{margin:0 0 14px;padding-left:20px}
+#install li{margin-bottom:6px}
+</style>
+<details id="install" hidden>
+  <summary>Como instalar na tela inicial</summary>
+  <ol>
+    <li><b>Android (Chrome):</b> toque no menu ⋮ e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>
+    <li><b>iPhone (Safari):</b> toque em Compartilhar e escolha <b>Adicionar à Tela de Início</b>.</li>
+    <li>Depois de instalado, o app abre em tela cheia e funciona mesmo sem internet.</li>
+  </ol>
+</details>
+</main>
+
+<style>
+.dock{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--steel);padding-bottom:max(12px,env(safe-area-inset-bottom));z-index:5}
+.dock .wrap{padding-top:10px}
+#status{font-size:13px;color:var(--mute);min-height:18px;margin:0 0 6px;text-align:center}
+#go{width:100%;min-height:56px;font-size:17px;position:relative;overflow:hidden}
+#go i{position:absolute;inset:0 auto 0 0;width:0;background:#0003;transition:width .2s}
+#go span{position:relative}
+</style>
+<div class="dock">
+  <div class="wrap">
+    <p id="status" aria-live="polite"></p>
+    <button id="go" class="btn primary" type="button" disabled><i id="bar"></i><span id="goLabel">Adicione imagens para começar</span></button>
+  </div>
+</div>
+
+<style>
+dialog{border:0;border-radius:20px;padding:24px 20px;width:min(440px,calc(100% - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0b0d0e99}
+dialog .ok{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-bottom:14px}
+dialog h2{font-size:28px;margin-bottom:6px}
+#doneInfo{margin:0 0 18px;color:var(--mute);overflow-wrap:anywhere}
+dialog .btns{display:grid;gap:10px}
+#doneMsg{font-size:14px;margin:12px 0 0;min-height:20px}
+#doneMsg a{color:var(--red2);font-weight:600}
+.wa{background:#0f7a4a;color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);width:max-content;font-size:15px;z-index:20;box-shadow:0 8px 30px #0004}
+.toast button{min-height:40px;padding:0 12px;border-radius:8px;font-weight:700;color:var(--red2);background:var(--bg)}
+.toast:not(:has(button)){padding:12px 16px}
+.toast[hidden]{display:none}
+</style>
+<dialog id="done" aria-labelledby="dh">
+  <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2 id="dh">PDF pronto</h2>
+  <p id="doneInfo"></p>
+  <div class="btns">
+    <button id="wa" class="btn wa" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12.2l6.8-3-2.6 6.6-1.2-2.4z"/></svg>Enviar pelo WhatsApp</button>
+    <button id="save" class="btn primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Baixar PDF</button>
+    <button id="close" class="btn" type="button" style="background:none">Voltar e editar</button>
+  </div>
+  <p id="doneMsg" aria-live="polite"></p>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+/*PDF-START*/
+// Gera um PDF a partir de páginas com imagens JPEG (sem bibliotecas externas).
+function buildPdf(pages, title){
+  const enc = new TextEncoder(), parts = [], offs = [];
+  let len = 0;
+  const put = d => { const b = typeof d === 'string' ? enc.encode(d) : d; parts.push(b); len += b.length; };
+  const n = v => String(Math.round(v * 100) / 100);
+  const hex = s => '<FEFF' + [...s].map(ch => { let h = ''; for (const u of [ch.charCodeAt(0), ch.charCodeAt(1)]) if (!isNaN(u)) h += u.toString(16).padStart(4, '0').toUpperCase(); return h; }).join('') + '>';
+  const d = new Date(), p2 = v => String(v).padStart(2, '0');
+  const stamp = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+  const obj = (id, body) => { offs[id] = len; put(id + ' 0 obj\n'); body(); put('\nendobj\n'); };
+  put('%PDF-1.4\n'); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => put('<< /Type /Pages /Kids [' + pages.map((_, i) => (6 + 3 * i) + ' 0 R').join(' ') + '] /Count ' + pages.length + ' >>'));
+  obj(3, () => put('<< /Title ' + hex(title || 'documento') + ' /Producer (Foto em PDF) /CreationDate (D:' + stamp + ') >>'));
+  pages.forEach((p, i) => {
+    const im = 4 + 3 * i, ct = 5 + 3 * i, pg = 6 + 3 * i;
+    obj(im, () => { put('<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.jpg.length + ' >>\nstream\n'); put(p.jpg); put('\nendstream'); });
+    const c = 'q ' + n(p.dw) + ' 0 0 ' + n(p.dh) + ' ' + n(p.x) + ' ' + n(p.y) + ' cm /Im0 Do Q';
+    obj(ct, () => put('<< /Length ' + c.length + ' >>\nstream\n' + c + '\nendstream'));
+    obj(pg, () => put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + n(p.pw) + ' ' + n(p.ph) + '] /Resources << /XObject << /Im0 ' + im + ' 0 R >> >> /Contents ' + ct + ' 0 R >>'));
+  });
+  const size = 4 + 3 * pages.length, xref = len;
+  let x = 'xref\n0 ' + size + '\n0000000000 65535 f \n';
+  for (let i = 1; i < size; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  put(x + 'trailer\n<< /Size ' + size + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, { type: 'application/pdf' });
+}
+/*PDF-END*/
+
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
+const MARG = { '0': 0, s: 17, n: 34 };
+const QUAL = { hi: [3000, 0.9], mid: [2000, 0.8], low: [1400, 0.66] };
+const QHINT = { hi: 'Máxima nitidez. Arquivo maior, ideal para imprimir.', mid: 'Boa nitidez e arquivo de tamanho médio.', low: 'Arquivo pequeno, ótimo para WhatsApp e e-mail.' };
+const IC = {
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  rot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+const items = [];
+let uid = 0, busy = false, lastBlob = null, lastName = '', toastT = 0, held = null;
+const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+const dlP = inClaude ? window.claude.use('downloads').catch(() => null) : null;
+const val = k => (document.querySelector('input[name=' + k + ']:checked') || {}).value;
+
+// ---------- Configurações (lembradas neste aparelho) ----------
+const KEY = 'fotoempdf:v1';
+function saveSet() {
+  try { localStorage.setItem(KEY, JSON.stringify({ size: val('size'), orient: val('orient'), margin: val('margin'), quality: val('quality'), name: $('#fn').value })); } catch (e) {}
+}
+function loadSet() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+    for (const k of ['size', 'orient', 'margin', 'quality']) {
+      if (!/^[a-z0-9]+$/.test(s[k] || '')) continue;
+      const el = document.querySelector('input[name=' + k + '][value="' + s[k] + '"]');
+      if (el) el.checked = true;
+    }
+    if (typeof s.name === 'string' && s.name.trim()) $('#fn').value = s.name.slice(0, 80);
+  } catch (e) {}
+}
+function syncOpts() {
+  const img = val('size') === 'img';
+  document.querySelectorAll('input[name=orient]').forEach(r => r.disabled = img);
+  $('#qHint').textContent = QHINT[val('quality')] || '';
+}
+function fileName() {
+  const b = $('#fn').value.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|#&'%]+/g, '').replace(/\s+/g, ' ').slice(0, 80).trim();
+  return (b || 'documento') + '.pdf';
+}
+
+// ---------- Mensagens ----------
+function toast(msg, label, fn) {
+  const t = $('#toast');
+  t.replaceChildren(Object.assign(document.createElement('span'), { textContent: msg }));
+  if (label) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: label });
+    b.onclick = () => { held = null; hide(); fn(); };
+    t.append(b);
+  }
+  t.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(hide, label ? 6000 : 3500);
+  function hide() { t.hidden = true; if (held) { held.forEach(it => URL.revokeObjectURL(it.thumb)); held = null; } }
+}
+const status = s => { $('#status').textContent = s; };
+function prog(i, n) {
+  const bar = $('#bar');
+  if (i < 0) { bar.style.width = '0'; return; }
+  bar.style.width = Math.round(i / n * 100) + '%';
+  $('#goLabel').textContent = i < n ? 'Gerando página ' + (i + 1) + ' de ' + n + '…' : 'Montando o arquivo…';
+}
+
+// ---------- Leitura das imagens ----------
+async function loadImg(file) {
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) {}
+  }
+  const url = URL.createObjectURL(file), img = new Image();
+  img._url = url; img.src = url;
+  try { await img.decode(); } catch (e) { URL.revokeObjectURL(url); throw e; }
+  return img;
+}
+function release(src) {
+  if (src.close) src.close();
+  if (src._url) URL.revokeObjectURL(src._url);
+}
+const dims = s => [s.naturalWidth || s.width, s.naturalHeight || s.height];
+async function makeThumb(src) {
+  const [w, h] = dims(src), k = Math.min(1, 240 / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(src, 0, 0, c.width, c.height);
+  const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+  return b ? URL.createObjectURL(b) : c.toDataURL('image/jpeg', 0.8);
+}
+async function addFiles(list) {
+  if (busy) return;
+  const files = [...list].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name || ''));
+  if (!files.length) { toast('Nenhuma imagem encontrada nesse arquivo.'); return; }
+  busy = true; render();
+  let bad = 0;
+  for (let i = 0; i < files.length; i++) {
+    status('Lendo imagem ' + (i + 1) + ' de ' + files.length + '…');
+    try {
+      const src = await loadImg(files[i]);
+      const [w, h] = dims(src), thumb = await makeThumb(src);
+      release(src);
+      items.push({ id: ++uid, file: files[i], name: files[i].name || 'foto ' + uid, w, h, rot: 0, thumb });
+      render();
+    } catch (e) { bad++; }
+  }
+  busy = false; status(''); render();
+  if (bad) toast(bad === 1 ? '1 arquivo não pôde ser lido. Use JPG ou PNG.' : bad + ' arquivos não puderam ser lidos. Use JPG ou PNG.');
+}
+
+// ---------- Lista de páginas ----------
+function render(focus) {
+  const n = items.length;
+  $('#empty').hidden = n > 0;
+  $('#work').hidden = n === 0;
+  $('#clear').hidden = n === 0;
+  const label = n === 1 ? '1 página' : n + ' páginas';
+  $('#count').textContent = label;
+  $('#list').innerHTML = items.map((it, i) =>
+    '<li class="row"><div class="th"><img src="' + esc(it.thumb) + '" alt="" style="transform:rotate(' + it.rot + 'deg)"></div>' +
+    '<div class="info"><p><b>Página ' + (i + 1) + '</b><span>' + esc(it.name) + '</span></p><div class="acts">' +
+    '<button type="button" data-a="up" data-id="' + it.id + '" aria-label="Mover página ' + (i + 1) + ' para cima"' + (i === 0 ? ' disabled' : '') + '>' + IC.up + '</button>' +
+    '<button type="button" data-a="down" data-id="' + it.id + '" aria-label="Mover página ' + (i + 1) + ' para baixo"' + (i === n - 1 ? ' disabled' : '') + '>' + IC.down + '</button>' +
+    '<button type="button" data-a="rot" data-id="' + it.id + '" aria-label="Girar página ' + (i + 1) + '">' + IC.rot + '</button>' +
+    '<button type="button" data-a="del" class="del" data-id="' + it.id + '" aria-label="Remover página ' + (i + 1) + '">' + IC.del + '</button>' +
+    '</div></div></li>').join('');
+  $('#go').disabled = n === 0 || busy;
+  if (!busy) $('#goLabel').textContent = n ? 'Gerar PDF · ' + label : 'Adicione imagens para começar';
+  if (focus) {
+    const b = document.querySelector('#list button[data-a="' + focus[0] + '"][data-id="' + focus[1] + '"]');
+    if (b && !b.disabled) b.focus(); else if (b) b.parentNode.querySelector('button:not(:disabled)')?.focus();
+  }
+}
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]');
+  if (!b || busy) return;
+  const id = +b.dataset.id, a = b.dataset.a, i = items.findIndex(it => it.id === id);
+  if (i < 0) return;
+  if (a === 'up' && i > 0) [items[i - 1], items[i]] = [items[i], items[i - 1]];
+  else if (a === 'down' && i < items.length - 1) [items[i + 1], items[i]] = [items[i], items[i + 1]];
+  else if (a === 'rot') items[i].rot = (items[i].rot + 90) % 360;
+  else if (a === 'del') {
+    const [it] = items.splice(i, 1);
+    render();
+    held = [it];
+    toast('Página ' + (i + 1) + ' removida.', 'Desfazer', () => { items.splice(Math.min(i, items.length), 0, it); held = null; render(); });
+    return;
+  }
+  render([a, id]);
+});
+$('#clear').addEventListener('click', () => {
+  if (busy || !items.length) return;
+  const all = items.splice(0);
+  render();
+  held = all;
+  toast('Lista limpa.', 'Desfazer', () => { items.push(...all); held = null; render(); });
+});
+
+// ---------- Geração do PDF ----------
+async function generate() {
+  if (busy || !items.length) return;
+  busy = true; render();
+  const [maxSide, q] = QUAL[val('quality')] || QUAL.mid;
+  const size = val('size'), orient = val('orient'), m = MARG[val('margin')] || 0;
+  const pages = [], c = document.createElement('canvas'), ctx = c.getContext('2d');
+  try {
+    for (let i = 0; i < items.length; i++) {
+      prog(i, items.length);
+      const it = items[i], src = await loadImg(it.file);
+      const [sw, sh] = dims(src), k = Math.min(1, maxSide / Math.max(sw, sh));
+      const tw = Math.max(1, Math.round(sw * k)), th = Math.max(1, Math.round(sh * k));
+      const side = it.rot % 180 !== 0, cw = side ? th : tw, ch = side ? tw : th;
+      c.width = cw; c.height = ch;
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+      ctx.save(); ctx.translate(cw / 2, ch / 2); ctx.rotate(it.rot * Math.PI / 180);
+      ctx.drawImage(src, -tw / 2, -th / 2, tw, th); ctx.restore();
+      release(src);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+      if (!blob) throw new Error('jpeg');
+      const jpg = new Uint8Array(await blob.arrayBuffer());
+      let pw, ph;
+      if (size === 'img') { const s = 842 / Math.max(cw, ch); pw = cw * s + 2 * m; ph = ch * s + 2 * m; }
+      else {
+        const [a, b] = SIZES[size] || SIZES.a4, land = orient === 'land' || (orient === 'auto' && cw > ch);
+        pw = land ? b : a; ph = land ? a : b;
+      }
+      const s = Math.min((pw - 2 * m) / cw, (ph - 2 * m) / ch), dw = cw * s, dh = ch * s;
+      pages.push({ jpg, w: cw, h: ch, pw, ph, dw, dh, x: (pw - dw) / 2, y: (ph - dh) / 2 });
+    }
+    prog(items.length, items.length);
+    await new Promise(r => setTimeout(r, 30));
+    lastName = fileName();
+    lastBlob = buildPdf(pages, lastName.replace(/\.pdf$/, ''));
+    showDone(pages.length);
+  } catch (e) {
+    toast('Não deu para gerar o PDF. Tente a qualidade Leve ou menos imagens.');
+  } finally {
+    c.width = c.height = 0;
+    busy = false; prog(-1); render();
+  }
+}
+function fmtSize(b) {
+  const f = (v, d) => v.toLocaleString('pt-BR', { maximumFractionDigits: d });
+  return b < 1048576 ? f(Math.max(1, Math.round(b / 1024)), 0) + ' KB' : f(b / 1048576, 1) + ' MB';
+}
+function showDone(n) {
+  $('#doneInfo').textContent = lastName + ' · ' + (n === 1 ? '1 página' : n + ' páginas') + ' · ' + fmtSize(lastBlob.size);
+  $('#doneMsg').textContent = '';
+  const d = $('#done');
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  $('#wa').focus();
+}
+const ERR = {
+  declined: 'Salvamento cancelado.',
+  rate_limited: 'Aguarde um instante e toque de novo.',
+  too_large: 'Arquivo grande demais para salvar aqui. Gere de novo com a qualidade Leve.',
+  host_unavailable: 'Este app não consegue salvar arquivos. Abra o link no navegador para salvar.'
+};
+// Dentro do Claude: o próprio app salva (no iPhone, abre a lista de apps).
+async function claudeSave(msg) {
+  const dl = await dlP;
+  if (!dl) { msg.textContent = 'Salvar não está disponível nesta visualização.'; return false; }
+  try { await dl.save({ filename: lastName, data: lastBlob }); return true; }
+  catch (e) { msg.textContent = ERR[e && e.code] || 'Não foi possível salvar aqui.'; return false; }
+}
+// Fora do Claude (app instalado): download comum do navegador.
+function browserDownload() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(lastBlob); a.download = lastName;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+async function savePdf() {
+  if (!lastBlob) return;
+  const msg = $('#doneMsg');
+  if (inClaude) { if (await claudeSave(msg)) msg.textContent = 'PDF salvo.'; return; }
+  browserDownload();
+  msg.textContent = 'Download iniciado. Procure em Downloads ou Arquivos.';
+}
+// WhatsApp: o celular só deixa anexar arquivo pela lista de compartilhamento do sistema.
+async function sendWa() {
+  if (!lastBlob) return;
+  const msg = $('#doneMsg');
+  msg.textContent = '';
+  if (inClaude) {
+    if (await claudeSave(msg)) msg.textContent = 'Se abriu a lista de apps, toque em WhatsApp. Se o arquivo foi baixado, abra o WhatsApp, toque no clipe e escolha Documento.';
+    return;
+  }
+  const file = new File([lastBlob], lastName, { type: 'application/pdf' });
+  let can = false;
+  try { can = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
+  if (can) {
+    try { await navigator.share({ files: [file], title: lastName }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  // Computador ou navegador sem compartilhamento de arquivos: baixa e indica o WhatsApp Web.
+  browserDownload();
+  const a = Object.assign(document.createElement('a'), { href: 'https://web.whatsapp.com/', target: '_blank', rel: 'noopener', textContent: 'Abrir WhatsApp Web' });
+  msg.replaceChildren('PDF baixado. Anexe o arquivo na conversa: ', a);
+}
+
+// ---------- Ligações ----------
+$('#go').addEventListener('click', generate);
+$('#save').addEventListener('click', savePdf);
+$('#wa').addEventListener('click', sendWa);
+$('#close').addEventListener('click', () => $('#done').close());
+for (const id of ['#inGal', '#inCam']) $(id).addEventListener('change', e => { const f = e.target.files; if (f && f.length) addFiles(f); e.target.value = ''; });
+$('#opts').addEventListener('change', () => { syncOpts(); saveSet(); });
+$('#fn').addEventListener('input', saveSet);
+$('#fn').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
+addEventListener('paste', e => { const f = e.clipboardData && e.clipboardData.files; if (f && f.length) addFiles(f); });
+
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+$('#install').hidden = inClaude || !!standalone;
+if (!inClaude && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+loadSet(); syncOpts(); render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
