@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Foto em PDF</title>
-<meta name="claude:search" content="Foto em PDF é um app de página única que junta fotos e imagens em um arquivo PDF direto no navegador do celular, sem enviar nada para servidores. A pessoa escolhe imagens da galeria ou da câmera, reordena, gira, define tamanho de página, margem e qualidade e salva o PDF. Visual limpo em cinza-aço com vermelho. Também chamado de conversor de imagem para PDF, JPG para PDF ou scanner simples.">
+<meta name="claude:search" content="Foto em PDF é um app de página única que converte fotos e arquivos (imagens, PDF, Word, Excel, PowerPoint, texto, HTML e outros) em um arquivo PDF direto no navegador do celular, sem enviar nada para servidores. A pessoa escolhe arquivos, imagens da galeria ou da câmera, reordena, gira, define tamanho de página, margem e qualidade e salva o PDF. Visual limpo em cinza-aço com vermelho. Também chamado de conversor de imagem para PDF, JPG para PDF ou scanner simples.">
 <meta name="theme-color" content="#d5dbe0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -49,7 +49,7 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
     <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/><path d="M8.5 17l2.6-3.2 1.8 2 1.6-1.8 1.9 3"/></svg></div>
     <div class="grow">
       <h1>Foto em PDF</h1>
-      <p>Tudo é feito no seu aparelho. Nenhuma imagem sai dele.</p>
+      <p>Tudo é feito no seu aparelho. Nenhum arquivo sai dele.</p>
     </div>
     <button id="clear" type="button" hidden>Limpar</button>
   </div>
@@ -64,6 +64,11 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
 #empty p{margin:0 auto 18px;max-width:34ch;color:var(--mute)}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:440px;margin:0 auto}
 .pick label{min-height:56px;font-size:17px}
+.pick .all{grid-column:1/-1}
+#fmts{max-width:440px;margin:14px auto 0;text-align:left;font-size:14px;color:var(--mute)}
+#fmts summary{cursor:pointer;font-weight:600;color:var(--ink);text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center}
+#fmts ul{margin:4px 0 10px;padding-left:20px}
+#fmts p{margin:8px 0 2px;max-width:none;color:var(--ink);font-weight:600}
 .a-card{fill:var(--card);stroke:var(--line);stroke-width:2}
 .a-hill{fill:var(--steel)}
 .a-sun{fill:var(--red)}
@@ -79,13 +84,36 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
     <line class="a-line" x1="268" y1="62" x2="320" y2="62"/><line class="a-line" x1="268" y1="80" x2="310" y2="80"/><line class="a-line" x1="268" y1="98" x2="320" y2="98"/><line class="a-line" x1="268" y1="116" x2="300" y2="116"/>
     <rect x="262" y="132" width="52" height="24" rx="5" fill="#d8221a"/><text x="288" y="149" text-anchor="middle" font-family="Inter Tight,Inter,system-ui,sans-serif" font-weight="700" font-size="15" fill="#fff">PDF</text>
   </svg>
-  <h2 id="eh">Junte suas fotos em um PDF</h2>
-  <p>Escolha uma ou várias imagens, arrume a ordem e gere o arquivo em segundos.</p>
+  <h2 id="eh">Transforme fotos e arquivos em PDF</h2>
+  <p>Fotos, PDFs, Word, Excel, PowerPoint, textos e mais. Junte vários, arrume a ordem e gere um PDF só.</p>
   <div class="pick">
-    <label class="btn primary" for="inGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>Galeria</label>
+    <label class="btn primary all" for="inAny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M12 11v6M9 14h6"/></svg>Escolher arquivos</label>
+    <label class="btn" for="inGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>Galeria</label>
     <label class="btn" for="inCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Câmera</label>
   </div>
+  <details id="fmts">
+    <summary>Quais arquivos funcionam?</summary>
+    <p>Viram PDF</p>
+    <ul>
+      <li>Imagens: JPG, PNG, WEBP, GIF, BMP, SVG, AVIF (HEIC só no iPhone)</li>
+      <li>PDF: as páginas entram na lista e podem ser juntadas com outros arquivos</li>
+      <li>Word (.docx), Excel (.xlsx, .xls, .ods, .csv), PowerPoint (.pptx)</li>
+      <li>LibreOffice (.odt, .odp), RTF, páginas HTML, Markdown e qualquer arquivo de texto (.txt, .json, .xml, .log…)</li>
+    </ul>
+    <p>Bom saber</p>
+    <ul>
+      <li>Word, planilhas e apresentações são remontados no aparelho: texto, tabelas e imagens entram, mas fontes e posições podem ficar diferentes do original. PowerPoint e .odp saem só com texto e imagens de cada slide.</li>
+      <li>O PDF final é feito de imagens: o texto não fica selecionável.</li>
+    </ul>
+    <p>Não viram PDF</p>
+    <ul>
+      <li>Word e PowerPoint antigos (.doc, .ppt): salve como .docx, .pptx ou PDF antes</li>
+      <li>Pages e Keynote, vídeo, áudio, arquivos compactados (.zip, .rar), programas e arquivos de desenho (.psd, .ai, .dwg)</li>
+      <li>Arquivos protegidos por senha</li>
+    </ul>
+  </details>
 </section>
+<input id="inAny" class="sr" type="file" multiple>
 <input id="inGal" class="sr" type="file" accept="image/*" multiple>
 <input id="inCam" class="sr" type="file" accept="image/*" capture="environment">
 
@@ -107,11 +135,17 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
 .acts button svg{width:22px;height:22px}
 .acts button:disabled{opacity:.35;cursor:default}
 .acts .del{margin-left:auto;color:var(--red2)}
+#warn{background:light-dark(#fdecea,#3a1f1d);border:2px solid var(--red2);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+#warn p{margin:0 0 4px;font-weight:700;font-size:15px}
+#warn ul{margin:0 0 8px;padding-left:18px}
+#warn li{margin-bottom:4px;overflow-wrap:anywhere}
+#warnX{min-height:40px;padding:0 14px;border-radius:10px;font-weight:600;background:var(--bg)}
 </style>
+<div id="warn" role="alert" hidden><div></div><button type="button" id="warnX">Entendi</button></div>
 <section id="work" hidden aria-labelledby="count">
   <div class="bar">
     <h2 id="count">0 páginas</h2>
-    <label class="btn" for="inGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar</label>
+    <label class="btn" for="inAny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar</label>
     <label class="btn cam" for="inCam" aria-label="Tirar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Câmera</span></label>
   </div>
   <ol id="list"></ol>
@@ -144,7 +178,7 @@ legend,.lab{font-weight:600;font-size:15px;padding:0;margin-bottom:6px;display:b
       <div class="seg">
         <input type="radio" name="size" id="sz-a4" value="a4" checked><label for="sz-a4">A4</label>
         <input type="radio" name="size" id="sz-letter" value="letter"><label for="sz-letter">Carta</label>
-        <input type="radio" name="size" id="sz-img" value="img"><label for="sz-img">Igual à foto</label>
+        <input type="radio" name="size" id="sz-img" value="img"><label for="sz-img">Igual ao original</label>
       </div>
     </fieldset>
     <fieldset id="orFs">
@@ -206,7 +240,7 @@ legend,.lab{font-weight:600;font-size:15px;padding:0;margin-bottom:6px;display:b
 <div class="dock">
   <div class="wrap">
     <p id="status" aria-live="polite"></p>
-    <button id="go" class="btn primary" type="button" disabled><i id="bar"></i><span id="goLabel">Adicione imagens para começar</span></button>
+    <button id="go" class="btn primary" type="button" disabled><i id="bar"></i><span id="goLabel">Adicione arquivos para começar</span></button>
   </div>
 </div>
 
@@ -367,22 +401,422 @@ async function makeThumb(src) {
 }
 async function addFiles(list) {
   if (busy) return;
-  const files = [...list].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name || ''));
-  if (!files.length) { toast('Nenhuma imagem encontrada nesse arquivo.'); return; }
+  const files = [...list];
+  if (!files.length) return;
   busy = true; render();
-  let bad = 0;
+  const bad = [], notes = [];
   for (let i = 0; i < files.length; i++) {
-    status('Lendo imagem ' + (i + 1) + ' de ' + files.length + '…');
+    const f = files[i], nm = f.name || 'arquivo ' + (uid + 1), pre = files.length > 1 ? 'Arquivo ' + (i + 1) + ' de ' + files.length + ' · ' : '';
+    status(pre + 'Lendo ' + nm + '…');
     try {
-      const src = await loadImg(files[i]);
-      const [w, h] = dims(src), thumb = await makeThumb(src);
-      release(src);
-      items.push({ id: ++uid, file: files[i], name: files[i].name || 'foto ' + uid, w, h, rot: 0, thumb });
-      render();
-    } catch (e) { bad++; }
+      const pages = await convert(f, (p, n) => status(pre + nm + ': página ' + (p + 1) + ' de ' + n + '…'));
+      if (pages.note) notes.push([nm, pages.note]);
+      for (let k = 0; k < pages.length; k++) {
+        const src = await loadImg(pages[k]);
+        const [w, h] = dims(src), thumb = await makeThumb(src);
+        release(src);
+        items.push({ id: ++uid, file: pages[k], name: pages.length > 1 ? nm + ' · pág. ' + (k + 1) + ' de ' + pages.length : nm, w, h, rot: 0, thumb });
+        if (k % 4 === 3 || k === pages.length - 1) render();
+      }
+      if (!pages.length) bad.push([nm, 'arquivo sem conteúdo para mostrar.']);
+    } catch (e) {
+      console.warn('Falha ao converter', nm, e);
+      bad.push([nm, e instanceof Nope ? e.message : kindOf(f) === 'img' ? 'esta imagem não abre neste aparelho (HEIC só abre no iPhone). Use JPG ou PNG.' : 'não deu para converter este arquivo.']);
+    }
   }
   busy = false; status(''); render();
-  if (bad) toast(bad === 1 ? '1 arquivo não pôde ser lido. Use JPG ou PNG.' : bad + ' arquivos não puderam ser lidos. Use JPG ou PNG.');
+  showWarn(bad, notes);
+}
+function showWarn(bad, notes) {
+  const w = $('#warn');
+  if (!bad.length && !notes.length) { w.hidden = true; return; }
+  const li = ([n, m]) => '<li><b>' + esc(n) + '</b>: ' + esc(m) + '</li>';
+  w.querySelector('div').innerHTML =
+    (bad.length ? '<p>' + (bad.length === 1 ? '1 arquivo não virou PDF' : bad.length + ' arquivos não viraram PDF') + '</p><ul>' + bad.map(li).join('') + '</ul>' : '') +
+    (notes.length ? '<p>Atenção</p><ul>' + notes.map(li).join('') + '</ul>' : '');
+  w.hidden = false;
+  w.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// ---------- Outros formatos: cada página vira uma imagem e entra na lista ----------
+// Tudo roda no aparelho. As bibliotecas ficam na pasta lib/ e só carregam quando são usadas.
+const LIBS = {};
+function loadLib(src, name) {
+  if (!LIBS[src]) LIBS[src] = new Promise((ok, no) => {
+    const s = Object.assign(document.createElement('script'), { src });
+    s.onload = () => window[name] ? ok(window[name]) : no(new Error('lib'));
+    s.onerror = () => { delete LIBS[src]; no(new Error('lib')); };
+    document.head.append(s);
+  });
+  return LIBS[src];
+}
+const extOf = f => ((f.name || '').match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
+const NOPE = [
+  [/^(doc|dot|wps)$/, 'Word antigo (.doc). Abra no Word e salve como .docx ou PDF.'],
+  [/^(ppt|pps|pot)$/, 'PowerPoint antigo (.ppt). Abra no PowerPoint e salve como .pptx ou PDF.'],
+  [/^(pages|key)$/, 'arquivo do Pages/Keynote. Exporte como PDF ou Word no iPhone ou Mac.'],
+  [/^(zip|rar|7z|tar|gz|tgz|bz2|xz)$/, 'arquivo compactado. Extraia os arquivos e adicione um por um.'],
+  [/^(mp4|mov|avi|mkv|webm|3gp|m4v|wmv|flv|mpe?g)$/, 'vídeo não tem páginas para virar PDF.'],
+  [/^(mp3|wav|ogg|oga|opus|m4a|aac|flac|wma|amr)$/, 'áudio não tem páginas para virar PDF.'],
+  [/^(exe|msi|apk|aab|dmg|pkg|deb|rpm|bin|iso|dll|so)$/, 'programa ou instalador não pode virar PDF.'],
+  [/^(psd|ai|eps|cdr|dwg|dxf|sketch|fig|xd|indd)$/, 'arquivo de programa de desenho. Exporte como PDF ou imagem no programa de origem.'],
+  [/^(db|sqlite|mdb|accdb)$/, 'banco de dados não pode virar PDF.']
+];
+function kindOf(f) {
+  const e = extOf(f), t = f.type || '';
+  if (e === 'svg' || t === 'image/svg+xml') return 'img';
+  if (/^image\//.test(t) || /^(jpe?g|jfif|png|webp|gif|bmp|heic|heif|avif|ico|tiff?)$/.test(e)) return 'img';
+  if (e === 'pdf' || t === 'application/pdf') return 'pdf';
+  if (/^(docx|docm|dotx|dotm)$/.test(e)) return 'docx';
+  if (/^(xlsx|xlsm|xlsb|xls|xltx|ods|fods|numbers)$/.test(e)) return 'sheet';
+  if (/^(csv|tsv)$/.test(e) || /^text\/(csv|tab-separated-values)/.test(t)) return 'csv';
+  if (/^(pptx|ppsx|potx|pptm)$/.test(e)) return 'pptx';
+  if (/^(odt|ott|odp|otp)$/.test(e)) return 'odf';
+  if (/^(html?|xhtml)$/.test(e) || t === 'text/html') return 'html';
+  if (e === 'rtf' || /rtf/.test(t)) return 'rtf';
+  if (e === 'md' || e === 'markdown') return 'md';
+  for (const [re, why] of NOPE) if (re.test(e)) return 'no:' + why;
+  if (/^(video|audio)\//.test(t)) return 'no:' + (t[0] === 'v' ? NOPE[4][1] : NOPE[5][1]);
+  return 'text';
+}
+class Nope extends Error {}
+const why = m => { throw new Nope(m); };
+
+// Lê como texto (UTF-8, ou Windows-1252 se não for UTF-8). Recusa arquivos binários.
+async function readText(file) {
+  if (file.size > 8 * 1048576) why('arquivo de texto grande demais (máximo 8 MB).');
+  const b = new Uint8Array(await file.arrayBuffer());
+  const head = b.subarray(0, 8192);
+  let ctrl = 0;
+  for (const c of head) { if (c === 0) why('formato não suportado: não é imagem, documento nem texto.'); if (c < 9 || (c > 13 && c < 32)) ctrl++; }
+  if (ctrl > head.length * 0.05) why('formato não suportado: não é imagem, documento nem texto.');
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(b).replace(/^\uFEFF/, ''); }
+  catch (e) { return new TextDecoder('windows-1252').decode(b); }
+}
+const textHtml = s => '<div class="txt">' + s.replace(/\r\n?/g, '\n').split('\n').map(l => '<div>' + (esc(l) || '&nbsp;') + '</div>').join('') + '</div>';
+
+// Markdown simples: títulos, listas, negrito, itálico e código.
+function mdHtml(s) {
+  const inl = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|\W)[*_]([^*_]+)[*_](?=\W|$)/g, '$1<i>$2</i>');
+  let out = '', code = false;
+  for (const l of s.replace(/\r\n?/g, '\n').split('\n')) {
+    if (/^\s*```/.test(l)) { code = !code; continue; }
+    if (code) { out += '<div class="code">' + (esc(l) || '&nbsp;') + '</div>'; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,6})\s+(.*)/))) out += '<h' + Math.min(m[1].length, 4) + '>' + inl(m[2]) + '</h' + Math.min(m[1].length, 4) + '>';
+    else if ((m = l.match(/^\s*([-*+]|\d+[.)])\s+(.*)/))) out += '<p class="li">• ' + inl(m[2]) + '</p>';
+    else if (/^\s*(---|\*\*\*)\s*$/.test(l)) out += '<hr>';
+    else if (l.trim()) out += '<p>' + inl(l) + '</p>';
+  }
+  return out;
+}
+
+// RTF: extrai o texto (sem formatação).
+function rtfText(s) {
+  if (!/^\s*\{\\rtf/.test(s)) return s;
+  let out = '', depth = 0, skip = 0, uc = 1, i = 0;
+  const SKIP = /^(fonttbl|colortbl|stylesheet|info|pict|object|header|footer|headerl|headerr|footerl|footerr|listtable|listoverridetable|rsidtbl|generator|themedata|colorschememapping|latentstyles|datastore|xmlnstbl|mmathPr|filetbl|revtbl)$/;
+  const cp = new TextDecoder('windows-1252');
+  while (i < s.length) {
+    const c = s[i];
+    if (c === '{') { depth++; i++; continue; }
+    if (c === '}') { if (skip && depth <= skip) skip = 0; depth--; i++; continue; }
+    if (c === '\\') {
+      const m = s.slice(i).match(/^\\([a-z]+)(-?\d+)? ?|^\\'([0-9a-f]{2})|^\\(.)/i);
+      if (!m) { i++; continue; }
+      i += m[0].length;
+      if (skip) continue;
+      if (m[3]) { out += cp.decode(new Uint8Array([parseInt(m[3], 16)])); continue; }
+      if (m[4]) { if (m[4] === '*') skip = depth; else if (m[4] === '~') out += ' '; else if (/[\\{}]/.test(m[4])) out += m[4]; continue; }
+      const w = m[1], n = m[2];
+      if (SKIP.test(w)) { skip = depth; continue; }
+      if (w === 'par' || w === 'line' || w === 'row') out += '\n';
+      else if (w === 'tab' || w === 'cell') out += '\t';
+      else if (w === 'uc') uc = +n;
+      else if (w === 'u') { let v = +n; if (v < 0) v += 65536; out += String.fromCharCode(v); for (let k = 0; k < uc && i < s.length; k++) { if (s[i] === '\\') { const q = s.slice(i).match(/^\\'[0-9a-f]{2}|^\\./i); i += q ? q[0].length : 1; } else i++; } }
+      continue;
+    }
+    if (!skip && c !== '\r' && c !== '\n') out += c;
+    i++;
+  }
+  return out;
+}
+
+// Arquivos .zip do Office/LibreOffice (pptx, odt, odp): lidos com o leitor de zip da biblioteca de planilhas.
+async function openZip(file) {
+  const X = await loadLib('lib/xlsx.full.min.js', 'XLSX');
+  const z = X.CFB.read(new Uint8Array(await file.arrayBuffer()), { type: 'array' });
+  const idx = {};
+  z.FullPaths.forEach((p, i) => { idx[p.replace(/^[^/]*\//, '')] = z.FileIndex[i]; });
+  const get = p => { const e = idx[p.replace(/^\//, '')]; return e && e.content && e.content.length ? new Uint8Array(e.content) : null; };
+  const xml = p => { const b = get(p); return b ? new DOMParser().parseFromString(new TextDecoder().decode(b), 'application/xml') : null; };
+  return { get, xml };
+}
+const tags = (el, name) => [...el.getElementsByTagNameNS('*', name)];
+const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp', svg: 'image/svg+xml' };
+const dataUrl = (b, ext) => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(new Blob([b], { type: MIME[ext] || 'application/octet-stream' })); });
+
+async function pptxHtml(file) {
+  const z = await openZip(file);
+  const pres = z.xml('ppt/presentation.xml');
+  if (!pres) why('apresentação danificada ou protegida por senha.');
+  const rels = rp => { const d = z.xml(rp), m = {}; if (d) for (const r of tags(d, 'Relationship')) m[r.getAttribute('Id')] = r.getAttribute('Target'); return m; };
+  const pr = rels('ppt/_rels/presentation.xml.rels');
+  const norm = (base, t) => { const p = (base + t).split('/'), o = []; for (const s of p) s === '..' ? o.pop() : s && s !== '.' && o.push(s); return o.join('/'); };
+  const slides = tags(pres, 'sldId').map(s => pr[s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')]).filter(Boolean).map(t => norm('ppt/', t));
+  const sz = tags(pres, 'sldSz')[0], ratio = sz ? +sz.getAttribute('cy') / +sz.getAttribute('cx') : 0.5625;
+  let html = '';
+  for (const path of slides) {
+    const d = z.xml(path);
+    if (!d) continue;
+    const dir = path.replace(/[^/]+$/, ''), sr = rels(dir + '_rels/' + path.split('/').pop() + '.rels');
+    let body = '';
+    for (const el of tags(d, 'spTree')[0]?.querySelectorAll('*') || []) {
+      if (el.localName === 'sp') {
+        const ph = tags(el, 'ph')[0], title = ph && /title|ctrTitle/i.test(ph.getAttribute('type') || '');
+        for (const p of tags(el, 'p').filter(p => p.namespaceURI && /drawingml/.test(p.namespaceURI))) {
+          const t = tags(p, 't').map(x => x.textContent).join('');
+          if (!t.trim()) continue;
+          const lvl = +(tags(p, 'pPr')[0]?.getAttribute('lvl') || 0);
+          body += title ? '<h2>' + esc(t) + '</h2>' : '<p style="margin-left:' + lvl * 24 + 'px">' + esc(t) + '</p>';
+        }
+      } else if (el.localName === 'pic') {
+        const blip = tags(el, 'blip')[0];
+        const id = blip && blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed');
+        if (!id || !sr[id]) continue;
+        const ip = norm(dir, sr[id]), ext = ip.split('.').pop().toLowerCase(), b = z.get(ip);
+        if (b && MIME[ext]) body += '<img class="pic" src="' + await dataUrl(b, ext) + '">';
+      }
+    }
+    html += '<div class="brk"></div><div class="slide">' + (body || '<p class="mute">(slide sem texto)</p>') + '</div>';
+  }
+  if (!html) why('apresentação sem slides.');
+  return { html, landscape: true, slides: ratio > 0.2 && ratio < 1.5 ? ratio : 0.5625 };
+}
+
+async function odfHtml(file) {
+  const z = await openZip(file), d = z.xml('content.xml');
+  if (!d) why('documento danificado ou protegido por senha.');
+  const pages = tags(d, 'page'), pics = {};
+  const walk = async (n) => {
+    let o = '';
+    for (const c of n.children) {
+      const L = c.localName;
+      if (L === 'h') o += '<h3>' + esc(c.textContent) + '</h3>';
+      else if (L === 'p') o += '<p>' + (esc(c.textContent) || '&nbsp;') + '</p>';
+      else if (L === 'list') o += '<ul>' + (await Promise.all([...c.children].map(async li => '<li>' + await walk(li) + '</li>'))).join('') + '</ul>';
+      else if (L === 'table') o += '<table>' + tags(c, 'table-row').map(r => '<tr>' + tags(r, 'table-cell').map(td => '<td>' + esc(td.textContent) + '</td>').join('') + '</tr>').join('') + '</table>';
+      else if (L === 'image') { const h = c.getAttributeNS('http://www.w3.org/1999/xlink', 'href'), ext = (h || '').split('.').pop().toLowerCase(), b = h && z.get(h); if (b && MIME[ext]) o += '<img class="pic" src="' + (pics[h] ||= await dataUrl(b, ext)) + '">'; }
+      else o += await walk(c);
+    }
+    return o;
+  };
+  if (pages.length) {
+    let html = '';
+    for (const p of pages) html += '<div class="brk"></div><div class="slide">' + ((await walk(p)) || '<p class="mute">(slide sem texto)</p>') + '</div>';
+    return { html, landscape: true, slides: 0.5625 };
+  }
+  const body = tags(d, 'text')[0];
+  if (!body) why('documento vazio.');
+  return { html: await walk(body) };
+}
+
+async function sheetHtml(file, csv) {
+  const X = await loadLib('lib/xlsx.full.min.js', 'XLSX');
+  let wb;
+  try { wb = csv ? X.read(await readText(file), { type: 'string', raw: true }) : X.read(new Uint8Array(await file.arrayBuffer()), { type: 'array', cellDates: true }); }
+  catch (e) { if (e instanceof Nope) throw e; why(/password|encrypt/i.test(e && e.message) ? 'planilha protegida por senha.' : 'planilha danificada ou em formato não reconhecido.'); }
+  let html = '', cut = false;
+  for (const name of wb.SheetNames) {
+    const ws = wb.Sheets[name];
+    if (!ws || !ws['!ref']) continue;
+    const r = X.utils.decode_range(ws['!ref']);
+    if (r.e.r - r.s.r > 3000) { r.e.r = r.s.r + 3000; ws['!ref'] = X.utils.encode_range(r); cut = true; }
+    html += '<div class="brk"></div>' + (wb.SheetNames.length > 1 ? '<h3>' + esc(name) + '</h3>' : '') + X.utils.sheet_to_html(ws, { header: '', footer: '' });
+  }
+  if (!html) why('planilha vazia.');
+  return { html, sheet: true, note: cut ? 'planilha muito longa: só as primeiras 3.000 linhas de cada aba entraram.' : '' };
+}
+
+async function htmlDoc(file) {
+  const d = new DOMParser().parseFromString(await readText(file), 'text/html');
+  d.querySelectorAll('script,noscript,iframe,frame,object,embed,base,meta,link:not([rel~=stylesheet]),form button,video,audio').forEach(e => e.remove());
+  d.querySelectorAll('*').forEach(e => { for (const a of [...e.attributes]) if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name); });
+  const css = [...d.querySelectorAll('style,link[rel~=stylesheet]')].map(s => s.outerHTML).join('');
+  d.querySelectorAll('style,link').forEach(e => e.remove());
+  return { html: d.body ? d.body.innerHTML : '', css };
+}
+
+const DOC_CSS = `
+html,body{margin:0!important;padding:0!important;background:#fff!important;color:#111;font:15px/1.5 Calibri,Carlito,Arial,Helvetica,sans-serif}
+#src{position:absolute!important;left:0;top:0;visibility:hidden}
+.pg{background:#fff;box-sizing:border-box;overflow:hidden;position:relative}
+.ct{height:100%;overflow:visible}
+.ct>*:first-child{margin-top:0}
+img,svg,video,canvas{max-width:100%;height:auto}
+table{border-collapse:collapse;max-width:100%}
+td,th{border:1px solid #9aa3ab;padding:3px 6px;vertical-align:top}
+h1,h2,h3,h4{line-height:1.2;margin:.6em 0 .35em}
+p{margin:0 0 .55em}
+.txt{font:13px/1.45 Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code{font:13px/1.45 Menlo,Consolas,monospace;white-space:pre-wrap;background:#f2f4f5;padding:0 8px}
+code{font-family:Menlo,Consolas,monospace;background:#f2f4f5;padding:0 3px}
+.li{padding-left:14px}
+.mute{color:#888}
+.sheet table{font:12px/1.35 Arial,Helvetica,sans-serif;max-width:none}
+.sheet td{white-space:pre-wrap;max-width:340px}
+.slide{width:100%}
+.slide h2{font-size:40px;margin-bottom:.5em}.slide p{font-size:24px;line-height:1.35}
+.pic{display:inline-block;max-height:300px;max-width:48%;margin:6px 8px 6px 0;vertical-align:top}
+`;
+
+// Distribui o conteúdo em páginas sem cortar linhas: tabelas e listas se dividem por linha/item.
+function paginate(doc, src, mk) {
+  const win = doc.defaultView, chain = [];
+  let page, target, placed = 0;
+  const over = () => page.scrollHeight > page.clientHeight + 1;
+  const isBlock = el => /^(block|list-item|table|table-row|table-row-group|table-header-group|table-footer-group|flex|grid|flow-root)$/.test(win.getComputedStyle(el).display);
+  const empty = a => a.clone && a.clone.childElementCount === (a.head ? 1 : 0) && !a.clone.textContent.trim().length;
+  function open() {
+    for (let k = chain.length - 1; k >= 0; k--) if (empty(chain[k])) chain[k].clone.remove();
+    page = mk(); target = page; placed = 0;
+    for (const a of chain) { const c = a.orig.cloneNode(false); target.append(c); if (a.head) c.append(a.head.cloneNode(true)); a.clone = c; target = c; }
+  }
+  function place(node) {
+    if (node.nodeType === 1 && node.classList.contains('brk')) { if (placed) open(); return; }
+    if (node.nodeType !== 1 && node.nodeType !== 3) return;
+    target.append(node);
+    if (!over()) { if (node.nodeType === 1 || node.textContent.trim()) placed++; return; }
+    const split = node.nodeType === 1 && !/^(TR|THEAD|IMG|SVG|CANVAS|PICTURE|FIGURE)$/i.test(node.tagName) && [...node.children].some(isBlock);
+    node.remove();
+    if (split) {
+      const head = node.tagName === 'TABLE' ? node.tHead : null, shell = node.cloneNode(false);
+      target.append(shell);
+      const a = { orig: node, head, clone: shell };
+      chain.push(a); target = shell;
+      for (const ch of [...node.childNodes]) { if (ch === head) a.clone.append(ch.cloneNode(true)); else place(ch); }
+      chain.pop();
+      target = chain.length ? chain[chain.length - 1].clone : page;
+    } else if (placed) { open(); place(node); }
+    else { target.append(node); placed++; }
+  }
+  open();
+  for (const ch of [...src.childNodes]) place(ch);
+  for (let k = chain.length - 1; k >= 0; k--) if (empty(chain[k])) chain[k].clone.remove();
+}
+
+// Monta as páginas num quadro isolado (sem scripts) e fotografa cada uma.
+async function htmlPages(doc0, step) {
+  const h2c = await loadLib('lib/html2canvas.min.js', 'html2canvas');
+  const fr = document.createElement('iframe');
+  fr.setAttribute('sandbox', 'allow-same-origin');
+  fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+  fr.style.cssText = 'position:fixed;left:-40000px;top:0;width:1200px;height:900px;border:0;pointer-events:none';
+  fr.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' + DOC_CSS + '</style>' + (doc0.css || '') + '</head><body><div id="src" class="' + (doc0.sheet ? 'sheet' : '') + '">' + doc0.html + '</div></body></html>';
+  const loaded = new Promise(r => fr.onload = r);
+  document.body.append(fr);
+  try {
+    await loaded;
+    const d = fr.contentDocument, src = d.getElementById('src');
+    await Promise.all([...d.images].map(im => im.decode().catch(() => {})));
+    if (d.fonts && d.fonts.ready) await d.fonts.ready.catch(() => {});
+    // Página A4 em pixels de tela (96 por polegada). Conteúdo largo vira página deitada e maior.
+    const P = doc0.slides ? 48 : 56;
+    let W = doc0.landscape ? 1123 : 794;
+    src.style.width = (W - 2 * P) + 'px';
+    const need = src.scrollWidth + 2 * P;
+    let land = !!doc0.landscape;
+    if (need > W + 4) { land = true; W = Math.max(1123, Math.min(need, 4000)); src.style.width = (W - 2 * P) + 'px'; }
+    const H = Math.round(doc0.slides ? W * doc0.slides : land ? W * 0.7071 : W * 1.4142);
+    fr.style.width = (W + 40) + 'px';
+    const pages = [];
+    const mk = () => {
+      const pg = d.createElement('div'), ct = d.createElement('div');
+      pg.className = 'pg' + (doc0.sheet ? ' sheet' : ''); ct.className = 'ct';
+      pg.style.cssText = 'width:' + W + 'px;height:' + H + 'px;padding:' + P + 'px';
+      pg.append(ct); d.body.append(pg); pages.push(pg);
+      return ct;
+    };
+    paginate(d, src, mk);
+    src.remove();
+    const out = [], S = Math.max(1, Math.min(2, 2400 / W)), ph = Math.round(H * S);
+    for (let i = 0; i < pages.length; i++) {
+      step(i, pages.length);
+      const pg = pages[i], ct = pg.firstChild;
+      if (!ct.textContent.trim() && !ct.querySelector('img,svg,canvas,hr') && pages.length > 1) { pg.remove(); continue; }
+      if (ct.scrollHeight > ct.clientHeight + 1) { pg.style.height = 'auto'; pg.style.minHeight = H + 'px'; ct.style.height = 'auto'; }
+      const cv = await h2c(pg, { scale: S, backgroundColor: '#ffffff', logging: false, useCORS: true, imageTimeout: 8000, ignoreElements: el => el.classList && el.classList.contains('pg') && el !== pg });
+      // Página que ainda ficou comprida (ex.: imagem enorme): corta em pedaços do tamanho da folha.
+      for (let y = 0; y < cv.height - 4; y += ph) {
+        const h = Math.min(ph, cv.height - y), c = document.createElement('canvas');
+        c.width = cv.width; c.height = ph;
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(cv, 0, y, cv.width, h, 0, 0, cv.width, h);
+        out.push(c);
+      }
+      pg.remove();
+    }
+    return out;
+  } finally { fr.remove(); }
+}
+
+// PDF já existente: cada página é desenhada com o PDF.js.
+async function pdfPages(file, step) {
+  const base = new URL('lib/pdfjs/', location.href).href;
+  const lib = await import(base + 'pdf.min.mjs');
+  lib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs';
+  let doc, task;
+  try {
+    task = lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: base + 'cmaps/', cMapPacked: true, standardFontDataUrl: base + 'standard_fonts/', wasmUrl: base + 'wasm/', isEvalSupported: false, enableXfa: false });
+    doc = await task.promise;
+  } catch (e) { if (task) task.destroy(); why(e && e.name === 'PasswordException' ? 'PDF protegido por senha.' : 'PDF danificado.'); }
+  const out = [];
+  try {
+    for (let i = 1; i <= doc.numPages; i++) {
+      step(i - 1, doc.numPages);
+      const pg = await doc.getPage(i), v1 = pg.getViewport({ scale: 1 });
+      const vp = pg.getViewport({ scale: Math.min(3, 2400 / Math.max(v1.width, v1.height)) });
+      const c = document.createElement('canvas');
+      c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      await pg.render({ canvas: c, canvasContext: x, viewport: vp }).promise;
+      pg.cleanup();
+      out.push(await canvasBlob(c));
+      c.width = c.height = 0;
+    }
+  } finally { task.destroy(); }
+  return out;
+}
+const canvasBlob = c => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('jpeg')), 'image/jpeg', 0.92));
+
+// Converte um arquivo em uma lista de páginas (imagens). Imagens passam direto.
+async function convert(file, step) {
+  const k = kindOf(file);
+  if (k.startsWith('no:')) why(k.slice(3));
+  if (k === 'img') return [file];
+  if (k === 'pdf') return pdfPages(file, step);
+  let d;
+  try {
+    if (k === 'docx') {
+      const m = await loadLib('lib/mammoth.browser.min.js', 'mammoth');
+      try { d = { html: (await m.convertToHtml({ arrayBuffer: await file.arrayBuffer() })).value }; }
+      catch (e) { why('documento Word danificado ou protegido por senha.'); }
+    }
+    else if (k === 'sheet' || k === 'csv') d = await sheetHtml(file, k === 'csv');
+    else if (k === 'pptx') d = await pptxHtml(file);
+    else if (k === 'odf') d = await odfHtml(file);
+    else if (k === 'html') d = await htmlDoc(file);
+    else if (k === 'rtf') d = { html: textHtml(rtfText(await readText(file))).replace('class="txt"', 'class="txt" style="font-family:Calibri,Carlito,Arial,sans-serif;font-size:15px"') };
+    else if (k === 'md') d = { html: mdHtml(await readText(file)) };
+    else d = { html: textHtml(await readText(file)) };
+  } catch (e) {
+    if (e instanceof Nope) throw e;
+    why(e && e.message === 'lib' ? 'não deu para carregar o conversor. Abra o app com internet uma vez e tente de novo.' : 'arquivo danificado ou em formato não reconhecido.');
+  }
+  if (!d.html || !d.html.replace(/<[^>]*>|&nbsp;|\s/g, '') && !/<img/i.test(d.html)) why('arquivo sem conteúdo para mostrar.');
+  const cvs = await htmlPages(d, step), out = [];
+  for (const c of cvs) { out.push(await canvasBlob(c)); c.width = c.height = 0; }
+  if (d.note) out.note = d.note;
+  return out;
 }
 
 // ---------- Lista de páginas ----------
@@ -402,7 +836,7 @@ function render(focus) {
     '<button type="button" data-a="del" class="del" data-id="' + it.id + '" aria-label="Remover página ' + (i + 1) + '">' + IC.del + '</button>' +
     '</div></div></li>').join('');
   $('#go').disabled = n === 0 || busy;
-  if (!busy) $('#goLabel').textContent = n ? 'Gerar PDF · ' + label : 'Adicione imagens para começar';
+  if (!busy) $('#goLabel').textContent = n ? 'Gerar PDF · ' + label : 'Adicione arquivos para começar';
   if (focus) {
     const b = document.querySelector('#list button[data-a="' + focus[0] + '"][data-id="' + focus[1] + '"]');
     if (b && !b.disabled) b.focus(); else if (b) b.parentNode.querySelector('button:not(:disabled)')?.focus();
@@ -428,6 +862,7 @@ $('#list').addEventListener('click', e => {
 $('#clear').addEventListener('click', () => {
   if (busy || !items.length) return;
   const all = items.splice(0);
+  $('#warn').hidden = true;
   render();
   held = all;
   toast('Lista limpa.', 'Desfazer', () => { items.push(...all); held = null; render(); });
@@ -471,7 +906,7 @@ async function generate() {
     lastBlob = buildPdf(pages, lastName.replace(/\.pdf$/, ''));
     showDone(pages.length);
   } catch (e) {
-    toast('Não deu para gerar o PDF. Tente a qualidade Leve ou menos imagens.');
+    toast('Não deu para gerar o PDF. Tente a qualidade Leve ou menos páginas.');
   } finally {
     c.width = c.height = 0;
     busy = false; prog(-1); render();
@@ -558,7 +993,8 @@ $('#close').addEventListener('click', () => $('#done').close());
 $('#dfn').addEventListener('change', applyDoneName);
 $('#dfn').addEventListener('focus', e => e.target.select());
 $('#dfn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
-for (const id of ['#inGal', '#inCam']) $(id).addEventListener('change', e => { const f = e.target.files; if (f && f.length) addFiles(f); e.target.value = ''; });
+$('#warnX').addEventListener('click', () => { $('#warn').hidden = true; });
+for (const id of ['#inAny', '#inGal', '#inCam']) $(id).addEventListener('change', e => { const f = e.target.files; if (f && f.length) addFiles(f); e.target.value = ''; });
 $('#opts').addEventListener('change', () => { syncOpts(); saveSet(); });
 $('#fn').addEventListener('input', saveSet);
 $('#fn').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });

@@ -1,0 +1,6 @@
+Bibliotecas usadas para converter outros formatos em PDF (todas rodam no aparelho):
+- pdfjs/      PDF.js 6.5.438 (Mozilla, Apache-2.0) - abre PDFs existentes. Build "legacy" para celulares mais antigos.
+- mammoth.browser.min.js  mammoth 1.13.1 (BSD-2-Clause) - Word .docx
+- xlsx.full.min.js        SheetJS 0.18.5 (Apache-2.0) - planilhas e leitura de .pptx/.odt/.odp
+- html2canvas.min.js      html2canvas 1.4.1 (MIT) - desenha as páginas montadas
+Origem: pacotes oficiais no npm.
