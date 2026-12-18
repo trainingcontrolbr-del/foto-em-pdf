@@ -929,7 +929,7 @@ function render(focus) {
   $('#count').textContent = label;
   $('#list').innerHTML = items.map((it, i) =>
     '<li class="row"><div class="th"><img src="' + esc(it.thumb) + '" alt="" style="transform:rotate(' + it.rot + 'deg)"></div>' +
-    '<div class="info"><p><b>Página ' + (i + 1) + '</b><span>' + esc(it.name) + '</span></p><div class="acts">' +
+    '<div class="info"><p><b>Página ' + (i + 1) + '</b><span>' + esc(it.name) + (it.pagePt ? ' · ' + ((it.pagePt[0] > it.pagePt[1]) !== (it.rot % 180 !== 0) ? 'paisagem' : 'retrato') : '') + '</span></p><div class="acts">' +
     '<button type="button" data-a="up" data-id="' + it.id + '" aria-label="Mover página ' + (i + 1) + ' para cima"' + (i === 0 ? ' disabled' : '') + '>' + IC.up + '</button>' +
     '<button type="button" data-a="down" data-id="' + it.id + '" aria-label="Mover página ' + (i + 1) + ' para baixo"' + (i === n - 1 ? ' disabled' : '') + '>' + IC.down + '</button>' +
     '<button type="button" data-a="rot" data-id="' + it.id + '" aria-label="Girar página ' + (i + 1) + '">' + IC.rot + '</button>' +
