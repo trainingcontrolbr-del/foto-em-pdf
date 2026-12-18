@@ -89,7 +89,7 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
   <div class="pick">
     <label class="btn primary all" for="inAny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M12 11v6M9 14h6"/></svg>Escolher arquivos</label>
     <label class="btn" for="inGal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>Galeria</label>
-    <label class="btn" for="inCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Câmera</label>
+    <label class="btn" for="inCam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Tirar foto</label>
   </div>
   <details id="fmts">
     <summary>Quais arquivos funcionam?</summary>
@@ -147,7 +147,7 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
   <div class="bar">
     <h2 id="count">0 páginas</h2>
     <label class="btn" for="inAny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar</label>
-    <label class="btn cam" for="inCam" aria-label="Tirar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Câmera</span></label>
+    <label class="btn cam" for="inCam" aria-label="Tirar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Tirar foto</span></label>
   </div>
   <ol id="list"></ol>
 </section>
@@ -276,6 +276,41 @@ dialog .btns{display:grid;gap:10px}
   <p id="doneMsg" aria-live="polite"></p>
 </dialog>
 <div id="toast" class="toast" role="status" hidden></div>
+<style>
+#cam{position:fixed;inset:0;z-index:30;background:#000;color:#fff;display:flex;flex-direction:column}
+#cam[hidden]{display:none}
+#cam video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+#cam .ctop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) 14px 12px;background:linear-gradient(#000a,#0000)}
+#cam .cbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px 18px max(18px,env(safe-area-inset-bottom));background:#000}
+#cam button{color:#fff}
+#cam .cbtn{min-height:48px;padding:0 14px;border-radius:12px;font-weight:600;background:#ffffff22}
+#cam .cbtn:disabled{opacity:.4}
+#shoot{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:var(--red);box-shadow:0 0 0 3px #000 inset}
+#shoot:active{transform:scale(.94)}
+#camDone{justify-self:end;background:var(--red)!important}
+#camThumb{width:48px;height:48px;border-radius:8px;object-fit:cover;border:2px solid #fff;justify-self:start}
+#camThumb[hidden]{display:none}
+#camMsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;text-align:center;font-size:16px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#cam .round{width:48px;height:48px;border-radius:50%;background:#ffffff22;display:grid;place-items:center}
+#cam .round svg{width:24px;height:24px}
+</style>
+<div id="cam" role="dialog" aria-modal="true" aria-label="Câmera" hidden>
+  <video id="camV" playsinline muted autoplay></video>
+  <div id="flash"></div>
+  <p id="camMsg" hidden></p>
+  <div class="ctop">
+    <button type="button" class="cbtn" id="camX">Fechar</button>
+    <span id="camN" aria-live="polite" style="font-weight:600"></span>
+    <button type="button" class="round" id="camFlip" aria-label="Trocar câmera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><path d="M9 13.5a3 3 0 0 1 5.2-2M15 13.5a3 3 0 0 1-5.2 2M14.5 9.5v2h-2M9.5 17.5v-2h2"/></svg></button>
+  </div>
+  <div class="cbar">
+    <img id="camThumb" alt="Última foto" hidden>
+    <button type="button" id="shoot" aria-label="Tirar foto"></button>
+    <button type="button" class="cbtn" id="camDone">Concluir</button>
+  </div>
+</div>
+
 
 <script>
 /*PDF-START*/
@@ -1095,6 +1130,74 @@ $('#close').addEventListener('click', () => $('#done').close());
 $('#dfn').addEventListener('change', applyDoneName);
 $('#dfn').addEventListener('focus', e => e.target.select());
 $('#dfn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+
+// ---------- Câmera dentro do app: várias fotos seguidas, cada uma vira uma página ----------
+const camOk = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.isSecureContext);
+let camStream = null, camFacing = 'environment', camShots = 0, camLastUrl = '';
+const camMsg = s => { const m = $('#camMsg'); m.textContent = s || ''; m.hidden = !s; };
+async function camStart() {
+  camStop();
+  camMsg('Abrindo a câmera…');
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: camFacing }, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false });
+  } catch (e) {
+    camStream = null;
+    camMsg(e && e.name === 'NotAllowedError' ? 'O app não tem permissão para usar a câmera. Libere nas configurações do navegador, ou toque em Fechar e use a Galeria.' : 'Não foi possível abrir a câmera deste aparelho.');
+    return false;
+  }
+  const v = $('#camV'); v.srcObject = camStream;
+  try { await v.play(); } catch (e) {}
+  v.style.transform = camFacing === 'user' ? 'scaleX(-1)' : '';
+  camMsg('');
+  return true;
+}
+function camStop() {
+  if (camStream) camStream.getTracks().forEach(t => t.stop());
+  camStream = null; $('#camV').srcObject = null;
+}
+async function camOpen() {
+  if (busy) return;
+  camShots = 0; $('#camN').textContent = ''; $('#camThumb').hidden = true;
+  $('#cam').hidden = false; document.body.style.overflow = 'hidden';
+  if (!(await camStart())) { $('#shoot').disabled = true; return; }
+  $('#shoot').disabled = false; $('#shoot').focus();
+}
+function camClose() {
+  camStop();
+  $('#cam').hidden = true; document.body.style.overflow = '';
+  if (camLastUrl) { URL.revokeObjectURL(camLastUrl); camLastUrl = ''; }
+  if (camShots) toast(camShots === 1 ? '1 foto adicionada.' : camShots + ' fotos adicionadas.');
+}
+async function camShoot() {
+  const v = $('#camV');
+  if (!camStream || !v.videoWidth) return;
+  const c = document.createElement('canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  const x = c.getContext('2d');
+  if (camFacing === 'user') { x.translate(c.width, 0); x.scale(-1, 1); }
+  x.drawImage(v, 0, 0);
+  const f = $('#flash'); f.style.transition = 'none'; f.style.opacity = '.8'; requestAnimationFrame(() => { f.style.transition = ''; f.style.opacity = '0'; });
+  const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+  c.width = c.height = 0;
+  if (!b) return;
+  camShots++;
+  $('#camN').textContent = camShots === 1 ? '1 foto' : camShots + ' fotos';
+  if (camLastUrl) URL.revokeObjectURL(camLastUrl);
+  camLastUrl = URL.createObjectURL(b); const t = $('#camThumb'); t.src = camLastUrl; t.hidden = false;
+  const d = new Date(), p2 = n => String(n).padStart(2, '0');
+  const file = new File([b], 'foto ' + p2(d.getHours()) + 'h' + p2(d.getMinutes()) + ' (' + camShots + ').jpg', { type: 'image/jpeg' });
+  while (busy) await new Promise(r => setTimeout(r, 50));
+  await addFiles([file]);
+}
+$('#shoot').addEventListener('click', camShoot);
+$('#camDone').addEventListener('click', camClose);
+$('#camX').addEventListener('click', camClose);
+$('#camFlip').addEventListener('click', () => { camFacing = camFacing === 'user' ? 'environment' : 'user'; camStart(); });
+$('#cam').addEventListener('keydown', e => { if (e.key === 'Escape') camClose(); });
+// Botões "Tirar foto": abrem a câmera do app. Sem suporte, usam a câmera do próprio celular.
+document.querySelectorAll('label[for="inCam"]').forEach(l => l.addEventListener('click', e => { if (camOk) { e.preventDefault(); camOpen(); } }));
+document.addEventListener('visibilitychange', () => { if (document.hidden && camStream) camStop(); else if (!document.hidden && !$('#cam').hidden && !camStream) camStart(); });
+
 $('#warnX').addEventListener('click', () => { $('#warn').hidden = true; });
 for (const id of ['#inAny', '#inGal', '#inCam']) $(id).addEventListener('change', e => { const f = e.target.files; if (f && f.length) addFiles(f); e.target.value = ''; });
 $('#opts').addEventListener('change', () => { syncOpts(); saveSet(); });
