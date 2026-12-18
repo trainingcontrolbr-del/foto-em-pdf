@@ -1,6 +1,6 @@
 // Service worker: guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova do app, troque o número em CACHE (v1 -> v2).
-const CACHE = 'fotoempdf-v6';
+const CACHE = 'fotoempdf-v7';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 // Conversores de PDF, Word, planilhas e páginas: guardados também, para funcionar sem internet.
 // Se algum falhar, o app instala mesmo assim (as fontes e cmaps do PDF.js são guardados quando usados).
