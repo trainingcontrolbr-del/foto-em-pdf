@@ -4,3 +4,9 @@ Bibliotecas usadas para converter outros formatos em PDF (todas rodam no aparelh
 - xlsx.full.min.js        SheetJS 0.18.5 (Apache-2.0) - planilhas e leitura de .pptx/.odt/.odp
 - html2canvas.min.js      html2canvas 1.4.1 (MIT) - desenha as páginas montadas
 Origem: pacotes oficiais no npm.
+- docx-preview.js         docx-preview 0.4.1 (Apache-2.0) - Word .docx fiel ao original. Modificado: quebra de página
+                          entre seções e cabeçalho/rodapé herdados (procure "Arquivo em PDF" no arquivo).
+- jszip.min.js            JSZip 3.10.2 (MIT) - usado pelo docx-preview
+- fonts/                  Carlito, Caladea, Tinos, Arimo, Cousine (SIL OFL, via Fontsource) - substitutas de mesmas
+                          medidas para Calibri, Cambria, Times New Roman, Arial e Courier New.
+- mammoth fica como plano B se o docx-preview não conseguir abrir o arquivo.

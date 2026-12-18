@@ -1,10 +1,10 @@
 // Service worker: guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova do app, troque o número em CACHE (v1 -> v2).
-const CACHE = 'fotoempdf-v4';
+const CACHE = 'fotoempdf-v5';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 // Conversores de PDF, Word, planilhas e páginas: guardados também, para funcionar sem internet.
 // Se algum falhar, o app instala mesmo assim (as fontes e cmaps do PDF.js são guardados quando usados).
-const LIBS = ['lib/html2canvas.min.js', 'lib/mammoth.browser.min.js', 'lib/xlsx.full.min.js', 'lib/pdfjs/pdf.min.mjs', 'lib/pdfjs/pdf.worker.min.mjs'];
+const LIBS = ['lib/html2canvas.min.js', 'lib/jszip.min.js', 'lib/docx-preview.js', 'lib/mammoth.browser.min.js', 'lib/xlsx.full.min.js', 'lib/pdfjs/pdf.min.mjs', 'lib/pdfjs/pdf.worker.min.mjs'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => c.addAll(LIBS).catch(() => {}))));
