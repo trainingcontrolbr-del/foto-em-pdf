@@ -102,7 +102,8 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
     </ul>
     <p>Bom saber</p>
     <ul>
-      <li>Word, planilhas e apresentações são remontados no aparelho: texto, tabelas e imagens entram, mas fontes e posições podem ficar diferentes do original. PowerPoint e .odp saem só com texto e imagens de cada slide.</li>
+      <li>Word (.docx) mantém o tamanho e a orientação de cada página (retrato ou paisagem), margens, cabeçalho, rodapé, fontes, cores, tabelas e imagens. Pode haver pequenas diferenças na quebra de linhas, e formas, caixas de texto e gráficos do Word podem não aparecer.</li>
+      <li>Planilhas e apresentações são remontadas no aparelho: entram texto, tabelas e imagens, mas o visual muda. PowerPoint e .odp saem só com o texto e as imagens de cada slide.</li>
       <li>O PDF final é feito de imagens: o texto não fica selecionável.</li>
     </ul>
     <p>Não viram PDF</p>
@@ -206,6 +207,7 @@ legend,.lab{font-weight:600;font-size:15px;padding:0;margin-bottom:6px;display:b
       </div>
       <p class="hint" id="qHint">Boa nitidez e arquivo de tamanho médio.</p>
     </fieldset>
+    <p class="hint" style="grid-column:1/-1;margin:0">Tamanho, orientação e margem valem para fotos e outros arquivos. Páginas de Word e de PDF ficam exatamente no tamanho e na orientação originais.</p>
     <div style="grid-column:1/-1">
       <label class="lab" for="fn">Nome do arquivo</label>
       <div class="name"><input id="fn" type="text" value="documento" autocomplete="off" enterkeyhint="done" maxlength="80"><span>.pdf</span></div>
@@ -415,7 +417,7 @@ async function addFiles(list) {
         const src = await loadImg(pages[k]);
         const [w, h] = dims(src), thumb = await makeThumb(src);
         release(src);
-        items.push({ id: ++uid, file: pages[k], name: pages.length > 1 ? nm + ' · pág. ' + (k + 1) + ' de ' + pages.length : nm, w, h, rot: 0, thumb });
+        items.push({ id: ++uid, file: pages[k], pagePt: pages[k].pagePt || null, name: pages.length > 1 ? nm + ' · pág. ' + (k + 1) + ' de ' + pages.length : nm, w, h, rot: 0, thumb });
         if (k % 4 === 3 || k === pages.length - 1) render();
       }
       if (!pages.length) bad.push([nm, 'arquivo sem conteúdo para mostrar.']);
@@ -759,6 +761,101 @@ async function htmlPages(doc0, step) {
   } finally { fr.remove(); }
 }
 
+// Word (.docx): desenhado com o docx-preview, que respeita tamanho e orientação de cada seção,
+// margens, cabeçalho, rodapé, fontes, cores, tabelas e imagens. Fontes do Office que o celular
+// não tem são trocadas por fontes de mesmas medidas (Carlito = Calibri, Tinos = Times New Roman…).
+const FONT_SUB = [['Calibri', 'carlito'], ['Calibri Light', 'carlito'], ['Aptos', 'carlito'], ['Cambria', 'caladea'], ['Times New Roman', 'tinos'], ['Times', 'tinos'], ['Georgia', 'tinos'], ['Arial', 'arimo'], ['Helvetica', 'arimo'], ['Verdana', 'arimo'], ['Tahoma', 'arimo'], ['Segoe UI', 'arimo'], ['Arial Narrow', 'arimo'], ['Courier New', 'cousine'], ['Courier', 'cousine'], ['Consolas', 'cousine']];
+function fontCss() {
+  const base = new URL('lib/fonts/', location.href).href;
+  return FONT_SUB.map(([fam, f]) => [['400', 'normal'], ['700', 'normal'], ['400', 'italic'], ['700', 'italic']].map(([w, st]) =>
+    '@font-face{font-family:"' + fam + '";font-weight:' + w + ';font-style:' + st + ';src:local("' + fam + (w === '700' ? ' Bold' : '') + (st === 'italic' ? ' Italic' : '') + '"),url(' + base + f + '-latin-' + w + '-' + st + '.woff2) format("woff2")}').join('')).join('');
+}
+const PX2PT = 0.75;
+async function docxPages(file, step) {
+  await loadLib('lib/jszip.min.js', 'JSZip');
+  const dx = await loadLib('lib/docx-preview.js', 'docx');
+  const h2c = await loadLib('lib/html2canvas.min.js', 'html2canvas');
+  const fr = document.createElement('iframe');
+  fr.setAttribute('sandbox', 'allow-same-origin');
+  fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+  fr.style.cssText = 'position:fixed;left:-40000px;top:0;width:2400px;height:1200px;border:0;pointer-events:none';
+  fr.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' + fontCss() + 'html,body{margin:0;padding:0;background:#fff}.docx-wrapper{background:#fff!important;padding:0!important;display:block!important}.docx-wrapper>section.docx{box-shadow:none!important;margin:0 0 20px!important}</style></head><body></body></html>';
+  const loaded = new Promise(r => fr.onload = r);
+  document.body.append(fr);
+  try {
+    await loaded;
+    const d = fr.contentDocument;
+    try {
+      await dx.renderAsync(file, d.body, d.head, { className: 'docx', inWrapper: true, breakPages: true, ignoreLastRenderedPageBreak: false, ignoreWidth: false, ignoreHeight: false, ignoreFonts: false, renderHeaders: true, renderFooters: true, renderFootnotes: true, renderEndnotes: true, experimental: true, useBase64URL: true, renderChanges: false, renderComments: false });
+    } catch (e) { why('documento Word danificado ou protegido por senha.'); }
+    // Marcadores de lista do Word usam a fonte Symbol/Wingdings (caracteres que o celular não tem): troca pelo símbolo comum.
+    const BUL = { 'f0b7': '•', 'f0a7': '▪', 'f0a8': '□', 'f06f': '□', 'f0d8': '➢', 'f076': '❖', 'f0fc': '✓', 'f0e8': '➔', 'f071': '■', 'f06e': '■', 'f0a1': '○', 'f09f': '•', 'f0be': '–' };
+    for (const st of d.querySelectorAll('style')) {
+      const t = st.textContent.replace(/\\([0-9a-f]{4})/gi, (m, c) => BUL[c.toLowerCase()] ? BUL[c.toLowerCase()] : m).replace(/[\uf0b7\uf0a7\uf0a8\uf06f\uf0d8\uf076\uf0fc\uf0e8\uf071\uf06e\uf0a1\uf09f\uf0be]/g, ch => BUL[ch.charCodeAt(0).toString(16)] || ch);
+      if (t !== st.textContent) st.textContent = t;
+    }
+    d.head.append(Object.assign(d.createElement('style'), { textContent: '.docx,.docx *{hyphens:manual!important;-webkit-hyphens:manual!important}' }));
+    await Promise.all([...d.images].map(im => im.decode().catch(() => {})));
+    if (d.fonts) { d.fonts.forEach(f => { if (d.body.innerText) f.load().catch(() => {}); }); await d.fonts.ready.catch(() => {}); }
+    const secs = splitDocx(d, [...d.querySelectorAll('.docx-wrapper > section.docx')]);
+    if (!secs.length) why('documento vazio.');
+    const out = [];
+    for (let i = 0; i < secs.length; i++) {
+      step(i, secs.length);
+      const s = secs[i], W = s.offsetWidth, H = pageH(s);
+      s.style.height = H + 'px'; s.style.minHeight = H + 'px';
+      const S = Math.max(1.5, Math.min(2.5, 2000 / Math.max(W, H)));
+      const cv = await h2c(s, { scale: S, backgroundColor: '#ffffff', logging: false, useCORS: true, imageTimeout: 8000, width: W, height: H, ignoreElements: el => el.tagName === 'SECTION' && el !== s && el.classList.contains('docx') });
+      const b = await canvasBlob(cv); cv.width = cv.height = 0;
+      b.pagePt = [W * PX2PT, H * PX2PT];
+      out.push(b);
+    }
+    return out;
+  } finally { fr.remove(); }
+}
+const pageH = s => parseFloat(s.ownerDocument.defaultView.getComputedStyle(s).minHeight) || s.offsetHeight;
+
+// O docx-preview só quebra a página onde o Word marcou. Se o texto passar do fim da folha,
+// o resto vai para uma página nova com o mesmo tamanho, margens, cabeçalho e rodapé.
+function splitDocx(d, secs) {
+  const win = d.defaultView, out = [];
+  for (let sec of secs) {
+    for (let guard = 0; guard < 500; guard++) {
+      out.push(sec);
+      const H = pageH(sec), top = sec.getBoundingClientRect().top;
+      const limit = top + H - parseFloat(win.getComputedStyle(sec).paddingBottom);
+      const arts = [...sec.children].filter(e => e.tagName === 'ARTICLE');
+      let cut = null;
+      for (const a of arts) { for (const el of a.children) if (el.getBoundingClientRect().bottom > limit + 1) { cut = el; break; } if (cut) break; }
+      if (!cut) break;
+      let move = cut;
+      if (cut.tagName === 'TABLE' && cut.getBoundingClientRect().top < limit) {
+        const rows = [...cut.rows], k = rows.findIndex(r => r.getBoundingClientRect().bottom > limit + 1);
+        if (k > 0) {
+          move = cut.cloneNode(false);
+          const cg = cut.querySelector(':scope > colgroup'); if (cg) move.append(cg.cloneNode(true));
+          const hdr = rows.filter(r => r.dataset.hdr === '1' || r.querySelector(':scope > th')).filter(r => rows.indexOf(r) < k);
+          hdr.forEach(r => move.append(r.cloneNode(true)));
+          rows.slice(k).forEach(r => move.append(r));
+          cut.after(move);
+        }
+      }
+      const art = move.parentNode;
+      if (art === arts[0] && move === art.firstElementChild) break; // um bloco maior que a página: fica cortado
+      const next = sec.cloneNode(false), nart = art.cloneNode(false);
+      const hd = [...sec.children].find(e => e.tagName === 'HEADER'), ft = [...sec.children].find(e => e.tagName === 'FOOTER');
+      if (hd) next.append(hd.cloneNode(true));
+      next.append(nart);
+      for (let n = move; n;) { const nx = n.nextSibling; nart.append(n); n = nx; }
+      for (const a of arts.slice(arts.indexOf(art) + 1)) next.append(a);
+      if (ft) next.append(ft.cloneNode(true));
+      sec.after(next);
+      sec = next;
+    }
+  }
+  return out;
+}
+
 // PDF já existente: cada página é desenhada com o PDF.js.
 async function pdfPages(file, step) {
   const base = new URL('lib/pdfjs/', location.href).href;
@@ -780,7 +877,8 @@ async function pdfPages(file, step) {
       const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
       await pg.render({ canvas: c, canvasContext: x, viewport: vp }).promise;
       pg.cleanup();
-      out.push(await canvasBlob(c));
+      const b = await canvasBlob(c); b.pagePt = [v1.width, v1.height];
+      out.push(b);
       c.width = c.height = 0;
     }
   } finally { task.destroy(); }
@@ -797,6 +895,8 @@ async function convert(file, step) {
   let d;
   try {
     if (k === 'docx') {
+      try { return await docxPages(file, step); }
+      catch (e) { if (e instanceof Nope) throw e; console.warn('docx-preview falhou, usando leitura simples', e); }
       const m = await loadLib('lib/mammoth.browser.min.js', 'mammoth');
       try { d = { html: (await m.convertToHtml({ arrayBuffer: await file.arrayBuffer() })).value }; }
       catch (e) { why('documento Word danificado ou protegido por senha.'); }
@@ -890,13 +990,15 @@ async function generate() {
       const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
       if (!blob) throw new Error('jpeg');
       const jpg = new Uint8Array(await blob.arrayBuffer());
-      let pw, ph;
-      if (size === 'img') { const s = 842 / Math.max(cw, ch); pw = cw * s + 2 * m; ph = ch * s + 2 * m; }
+      let pw, ph, mm = m;
+      // Páginas de Word e de PDF: ficam no tamanho e na orientação originais, sem margem extra.
+      if (it.pagePt) { [pw, ph] = side ? [it.pagePt[1], it.pagePt[0]] : it.pagePt; mm = 0; }
+      else if (size === 'img') { const s = 842 / Math.max(cw, ch); pw = cw * s + 2 * m; ph = ch * s + 2 * m; }
       else {
         const [a, b] = SIZES[size] || SIZES.a4, land = orient === 'land' || (orient === 'auto' && cw > ch);
         pw = land ? b : a; ph = land ? a : b;
       }
-      const s = Math.min((pw - 2 * m) / cw, (ph - 2 * m) / ch), dw = cw * s, dh = ch * s;
+      const s = Math.min((pw - 2 * mm) / cw, (ph - 2 * mm) / ch), dw = cw * s, dh = ch * s;
       pages.push({ jpg, w: cw, h: ch, pw, ph, dw, dh, x: (pw - dw) / 2, y: (ph - dh) / 2 });
     }
     prog(items.length, items.length);
