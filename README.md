@@ -1,4 +1,4 @@
-# Foto em PDF
+# Arquivo em PDF
 
 App web (PWA) que junta fotos e imagens em um PDF direto no celular — sem enviar nada para servidores.
 Depois de gerar, envie pelo WhatsApp (lista de compartilhamento do celular) ou baixe o arquivo.

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Foto em PDF</title>
-<meta name="claude:search" content="Foto em PDF é um app de página única que converte fotos e arquivos (imagens, PDF, Word, Excel, PowerPoint, texto, HTML e outros) em um arquivo PDF direto no navegador do celular, sem enviar nada para servidores. A pessoa escolhe arquivos, imagens da galeria ou da câmera, reordena, gira, define tamanho de página, margem e qualidade e salva o PDF. Visual limpo em cinza-aço com vermelho. Também chamado de conversor de imagem para PDF, JPG para PDF ou scanner simples.">
+<title>Arquivo em PDF</title>
+<meta name="claude:search" content="Arquivo em PDF é um app de página única que converte fotos e arquivos (imagens, PDF, Word, Excel, PowerPoint, texto, HTML e outros) em um arquivo PDF direto no navegador do celular, sem enviar nada para servidores. A pessoa escolhe arquivos, imagens da galeria ou da câmera, reordena, gira, define tamanho de página, margem e qualidade e salva o PDF. Visual limpo em cinza-aço com vermelho. Também chamado de conversor de imagem para PDF, JPG para PDF ou scanner simples.">
 <meta name="theme-color" content="#d5dbe0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Foto em PDF">
+<meta name="apple-mobile-web-app-title" content="Arquivo em PDF">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -48,7 +48,7 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
   <div class="wrap">
     <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/><path d="M8.5 17l2.6-3.2 1.8 2 1.6-1.8 1.9 3"/></svg></div>
     <div class="grow">
-      <h1>Foto em PDF</h1>
+      <h1>Arquivo em PDF</h1>
       <p>Tudo é feito no seu aparelho. Nenhum arquivo sai dele.</p>
     </div>
     <button id="clear" type="button" hidden>Limpar</button>
@@ -290,7 +290,7 @@ function buildPdf(pages, title){
   put('%PDF-1.4\n'); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
   obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
   obj(2, () => put('<< /Type /Pages /Kids [' + pages.map((_, i) => (6 + 3 * i) + ' 0 R').join(' ') + '] /Count ' + pages.length + ' >>'));
-  obj(3, () => put('<< /Title ' + hex(title || 'documento') + ' /Producer (Foto em PDF) /CreationDate (D:' + stamp + ') >>'));
+  obj(3, () => put('<< /Title ' + hex(title || 'documento') + ' /Producer (Arquivo em PDF) /CreationDate (D:' + stamp + ') >>'));
   pages.forEach((p, i) => {
     const im = 4 + 3 * i, ct = 5 + 3 * i, pg = 6 + 3 * i;
     obj(im, () => { put('<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.jpg.length + ' >>\nstream\n'); put(p.jpg); put('\nendstream'); });

@@ -1,7 +1,7 @@
 {
-  "name": "Foto em PDF",
-  "short_name": "Foto em PDF",
-  "description": "Converta fotos e imagens em PDF direto no celular e envie pelo WhatsApp.",
+  "name": "Arquivo em PDF",
+  "short_name": "Arquivo em PDF",
+  "description": "Converta fotos, PDFs, Word, Excel, PowerPoint e outros arquivos em PDF direto no celular e envie pelo WhatsApp.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
