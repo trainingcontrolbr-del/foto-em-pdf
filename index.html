@@ -1485,7 +1485,7 @@ addEventListener('paste', e => { const f = e.clipboardData && e.clipboardData.fi
 
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 $('#install').hidden = inClaude || !!standalone;
-if (!inClaude && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!inClaude && 'serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}); let reloaded = false; const hadCtrl = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl && !reloaded && !items.length) { reloaded = true; location.reload(); } }); }
 
 loadSet(); syncOpts(); render();
 }
